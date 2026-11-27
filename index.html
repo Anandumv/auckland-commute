@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How did you get to work last week? (Auckland)</title>
+<meta name="description" content="A 2-minute survey about how you got to work in Auckland last week. No sign-up, no pitch.">
+<meta property="og:title" content="How did you get to work last week? (Auckland)">
+<meta property="og:description" content="2-minute survey. No sign-up, no pitch. Just where, when, and what it cost.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="noindex">
+<style>
+  :root { --ink:#111; --muted:#5b5b5b; --line:#e3e3e3; --bg:#fafaf8; --accent:#111; --err:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:620px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:1.6rem; line-height:1.25; margin:0 0 8px; }
+  .lede { color:var(--muted); margin:0 0 28px; }
+  fieldset { border:1px solid var(--line); border-radius:12px; background:#fff; padding:18px 18px 14px; margin:0 0 16px; }
+  legend { font-weight:600; padding:0 6px; margin-left:-6px; }
+  .hint { color:var(--muted); font-size:.9rem; margin:2px 0 10px; }
+  .opt { color:var(--muted); font-weight:400; font-size:.9rem; }
+  input[type=text], input[type=email], textarea { width:100%; font:inherit; padding:11px 12px; border:1px solid #cfcfcf; border-radius:8px; background:#fff; margin-top:6px; }
+  textarea { min-height:96px; resize:vertical; }
+  input:focus, textarea:focus { outline:2px solid #111; outline-offset:1px; }
+  .choices { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; margin-top:8px; }
+  .choices label { display:flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:8px; padding:9px 10px; cursor:pointer; }
+  .choices label:has(input:checked) { border-color:#111; background:#f2f2ef; }
+  .choices input { accent-color:#111; margin:0; }
+  .err { display:none; color:var(--err); font-size:.9rem; margin-top:6px; }
+  fieldset.invalid { border-color:var(--err); }
+  fieldset.invalid .err { display:block; }
+  button { font:inherit; font-weight:600; background:var(--accent); color:#fff; border:0; border-radius:10px; padding:13px 22px; cursor:pointer; width:100%; }
+  button[disabled] { opacity:.6; cursor:wait; }
+  .status { margin-top:12px; min-height:1.5em; }
+  .status.bad { color:var(--err); }
+  .done { display:none; background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px; }
+  .done h2 { margin:0 0 6px; font-size:1.3rem; }
+  .hp { position:absolute; left:-9999px; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>How did you get to work last week? (Auckland)</h1>
+  <p class="lede">Takes about 2 minutes. No sign-up, no pitch. Just where, when, and what it cost. Suburb-level answers are plenty.</p>
+
+  <form id="survey" novalidate>
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <fieldset data-required="text">
+      <legend>1. Which suburb or area did you start from?</legend>
+      <input type="text" name="1_start_suburb" placeholder="e.g. Henderson" autocomplete="off" maxlength="80">
+      <div class="err">Please add a suburb or area.</div>
+    </fieldset>
+
+    <fieldset data-required="text">
+      <legend>2. Which suburb or area is your workplace in?</legend>
+      <input type="text" name="2_work_suburb" placeholder="e.g. Auckland CBD" autocomplete="off" maxlength="80">
+      <div class="err">Please add a suburb or area.</div>
+    </fieldset>
+
+    <fieldset data-required="radio">
+      <legend>3. Roughly what time did you leave home most days last week?</legend>
+      <div class="choices">
+        <label><input type="radio" name="3_leave_time" value="before 6:30">before 6:30</label>
+        <label><input type="radio" name="3_leave_time" value="6:30-7:00">6:30–7:00</label>
+        <label><input type="radio" name="3_leave_time" value="7:00-7:30">7:00–7:30</label>
+        <label><input type="radio" name="3_leave_time" value="7:30-8:00">7:30–8:00</label>
+        <label><input type="radio" name="3_leave_time" value="8:00-8:30">8:00–8:30</label>
+        <label><input type="radio" name="3_leave_time" value="8:30-9:00">8:30–9:00</label>
+        <label><input type="radio" name="3_leave_time" value="after 9:00">after 9:00</label>
+        <label><input type="radio" name="3_leave_time" value="varies">varies</label>
+      </div>
+      <div class="err">Please pick one.</div>
+    </fieldset>
+
+    <fieldset data-required="radio">
+      <legend>4. How did you get there most days last week?</legend>
+      <div class="choices">
+        <label><input type="radio" name="4_mode" value="drove alone">drove alone</label>
+        <label><input type="radio" name="4_mode" value="drove with others">drove with others</label>
+        <label><input type="radio" name="4_mode" value="passenger in someone's car">passenger in someone's car</label>
+        <label><input type="radio" name="4_mode" value="bus/train/ferry">bus / train / ferry</label>
+        <label><input type="radio" name="4_mode" value="bike/scooter/walk">bike / scooter / walk</label>
+        <label><input type="radio" name="4_mode" value="uber/taxi">uber / taxi</label>
+        <label><input type="radio" name="4_mode" value="other">other</label>
+      </div>
+      <div class="err">Please pick one.</div>
+    </fieldset>
+
+    <fieldset data-required="radio">
+      <legend>5. Roughly what did getting to work cost you last week? (NZD)</legend>
+      <p class="hint">Fuel, parking, fares, tolls. A rough guess is fine.</p>
+      <div class="choices">
+        <label><input type="radio" name="5_weekly_cost_nzd" value="$0">$0</label>
+        <label><input type="radio" name="5_weekly_cost_nzd" value="under $20">under $20</label>
+        <label><input type="radio" name="5_weekly_cost_nzd" value="$20-40">$20–40</label>
+        <label><input type="radio" name="5_weekly_cost_nzd" value="$40-70">$40–70</label>
+        <label><input type="radio" name="5_weekly_cost_nzd" value="$70-100">$70–100</label>
+        <label><input type="radio" name="5_weekly_cost_nzd" value="over $100">over $100</label>
+        <label><input type="radio" name="5_weekly_cost_nzd" value="not sure">not sure</label>
+      </div>
+      <div class="err">Please pick one.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>6. How many people from your workplace live near you, as far as you know? <span class="opt">(optional)</span></legend>
+      <div class="choices">
+        <label><input type="radio" name="6_coworkers_nearby" value="none">none</label>
+        <label><input type="radio" name="6_coworkers_nearby" value="1-2">1–2</label>
+        <label><input type="radio" name="6_coworkers_nearby" value="3+">3+</label>
+        <label><input type="radio" name="6_coworkers_nearby" value="no idea">no idea</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>7. What would stop you sharing a ride to work? <span class="opt">(optional)</span></legend>
+      <textarea name="7_what_would_stop_sharing" maxlength="2000"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>8. Email <span class="opt">(optional)</span></legend>
+      <p class="hint">Only if you want to hear what we find, or join the pilot waitlist. Never shared.</p>
+      <input type="email" name="8_email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+      <div class="err">That email doesn't look right.</div>
+    </fieldset>
+
+    <button type="submit" id="submit">Send answers</button>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+  </form>
+
+  <div class="done" id="done">
+    <h2>Thanks, that's really useful.</h2>
+    <p>Your answers are in. You can close this tab.</p>
+  </div>
+
+  <footer>Answers are only used to understand how people get to work in Auckland. No tracking on this page.</footer>
+</main>
+<script>
+(() => {
+  const ENDPOINT = 'https://formsubmit.co/ajax/__ENDPOINT__';
+  const form = document.getElementById('survey');
+  const btn = document.getElementById('submit');
+  const status = document.getElementById('status');
+
+  form.addEventListener('change', (e) => { const fs = e.target.closest('fieldset'); if (fs) fs.classList.remove('invalid'); });
+  form.addEventListener('input', (e) => { const fs = e.target.closest('fieldset'); if (fs) fs.classList.remove('invalid'); });
+
+  function validate() {
+    let first = null;
+    form.querySelectorAll('fieldset').forEach((fs) => {
+      const kind = fs.dataset.required;
+      let ok = true;
+      if (kind === 'text') ok = fs.querySelector('input').value.trim().length > 0;
+      if (kind === 'radio') ok = !!fs.querySelector('input:checked');
+      const em = fs.querySelector('input[type=email]');
+      if (em && em.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) ok = false;
+      fs.classList.toggle('invalid', !ok);
+      if (!ok && !first) first = fs;
+    });
+    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return !first;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.className = 'status'; status.textContent = '';
+    if (!validate()) { status.className = 'status bad'; status.textContent = 'A few answers are missing (marked in red).'; return; }
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (data._honey) return;
+    delete data._honey;
+    for (const k of Object.keys(data)) { if (typeof data[k] === 'string') data[k] = data[k].trim(); if (data[k] === '') data[k] = '-'; }
+    data.ref = new URLSearchParams(location.search).get('ref') || 'direct';
+    data._subject = 'Commute survey: ' + data['1_start_suburb'] + ' to ' + data['2_work_suburb'];
+    data._template = 'table';
+    data._captcha = 'false';
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || String(out.success) !== 'true') throw new Error(out.message || 'failed');
+      form.style.display = 'none';
+      document.getElementById('done').style.display = 'block';
+      window.scrollTo({ top: 0 });
+    } catch (err) {
+      status.className = 'status bad';
+      status.textContent = "Sorry, that didn't send. Please try again in a moment.";
+      btn.disabled = false; btn.textContent = 'Send answers';
+    }
+  });
+})();
+</script>
+</body>
+</html>
